@@ -1,0 +1,13 @@
+{
+  // Settings for the free version on Cloudflare. "npm run free" uses this file.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "shop",
+  "main": "free/worker.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "assets": { "directory": "./dist", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*", "/media/*"] },
+  "durable_objects": { "bindings": [{ "name": "SHOP", "class_name": "Shop" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Shop"] }]
+}

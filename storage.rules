@@ -1,0 +1,10 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Product, gallery and approved review photos can be opened, but not listed.
+    match /public/{file=**} { allow get: if true; }
+    // Payment screenshots and reference pictures (private/) are never served directly.
+    // The owner sees them through functions/, and nobody can upload except through functions/.
+    match /{file=**} { allow read, write: if false; }
+  }
+}

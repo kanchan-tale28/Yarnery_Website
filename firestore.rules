@@ -1,0 +1,17 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner() { return request.auth != null && request.auth.token.admin == true; }
+
+    // Anyone can see what is on the shop shelves.
+    match /products/{id} { allow read: if resource.data.published == true || owner(); }
+    match /reviews/{id}  { allow read: if resource.data.approved == true || owner(); }
+    match /gallery/{id}  { allow read: if true; }
+    match /settings/public { allow get: if true; }
+
+    // Orders, customers, payments, expenses, messages and everything else: owner only.
+    match /{document=**} { allow read: if owner(); }
+
+    // There is no "allow write" anywhere. Every change goes through functions/, which checks it first.
+  }
+}

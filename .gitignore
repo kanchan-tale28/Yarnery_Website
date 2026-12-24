@@ -1,0 +1,15 @@
+node_modules
+dist
+preview
+.env
+.env.*
+!.env.preview
+!.env.practice
+!.env.free
+!.env.example
+.secret.local
+*.log
+.wrangler
+.dev.vars
+.firebase
+serviceAccount*.json
